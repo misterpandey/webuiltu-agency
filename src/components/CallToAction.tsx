@@ -99,25 +99,25 @@ const CallToAction = () => {
           </div>
 
           <div
-            className="md:w-1/2 reveal-on-scroll"
+            className="md:w-1/2 w-full flex justify-center items-center reveal-on-scroll"
             style={{ animationDelay: "0.3s" }}
           >
-            <div className="bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20">
-              <h3 className="text-2xl font-bold mb-6">
+            <div className="bg-white/10 backdrop-blur-sm p-6 sm:p-8 rounded-xl border border-white/20 w-full max-w-md sm:max-w-lg custom-form-box">
+              <h3 className="text-2xl font-bold mb-4 sm:mb-6">
                 Let's Start Creating Together
               </h3>
-              <p className="mb-6 text-white/80">
+              <p className="mb-4 sm:mb-6 text-white/80">
                 Ready to elevate your brand? Contact us today to discuss how we
                 can help bring your vision to life.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
                 <div>
                   <input
                     type="text"
                     placeholder="Your Name"
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 placeholder:text-white/60 text-white"
+                    className="w-full px-4 py-2 sm:py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 placeholder:text-white/60 text-white"
                   />
                 </div>
                 <div>
@@ -125,14 +125,14 @@ const CallToAction = () => {
                     type="email"
                     placeholder="Your Email"
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 placeholder:text-white/60 text-white"
+                    className="w-full px-4 py-2 sm:py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 placeholder:text-white/60 text-white"
                   />
                 </div>
                 <div>
                   <textarea
                     placeholder="Tell us about your proposal..."
                     required
-                    className="w-full h-24 px-4 py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 placeholder:text-white/60 text-white resize-none"
+                    className="w-full h-16 sm:h-24 px-4 py-2 sm:py-3 bg-white/5 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 placeholder:text-white/60 text-white resize-none"
                   />
                 </div>
 

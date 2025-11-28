@@ -152,12 +152,11 @@ const Services = () => {
       className="py-10 md:py-20 px-0 md:px-12 bg-gradient-to-br from-indigo-500/[0.05] via-transparent to-rose-500/[0.05] text-white relative overflow-hidden"
     >
       {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden opacity-10">
+      <div className="absolute inset-0 overflow-hidden opacity-10 pointer-events-none">
         <div className="absolute -right-1/4 -top-1/4 w-1/2 h-1/2 bg-marketing-500 rounded-full filter blur-3xl"></div>
         <div className="absolute -left-1/4 -bottom-1/4 w-1/2 h-1/2 bg-marketing-700 rounded-full filter blur-3xl"></div>
       </div>
-
-      <div className="absolute inset-0 opacity-10">
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div
           className="absolute inset-0"
           style={{
@@ -196,7 +195,7 @@ const Services = () => {
           {services.map((service, index) => (
             <motion.div key={index} variants={cardVariants}>
               <div
-                className="h-full relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/15 transition-all duration-300 group cursor-pointer hover:scale-105 hover:shadow-2xl hover:shadow-marketing-500/20"
+                className="relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/15 transition-all duration-300 group cursor-pointer hover:scale-105 hover:shadow-2xl hover:shadow-marketing-500/20"
                 onClick={() => handleServiceClick(service.link)}
               >
                 {/* Background Image */}
@@ -206,37 +205,37 @@ const Services = () => {
                     backgroundImage: `url(${service.bgImage})`,
                   }}
                 ></div>
-
-                {/* Dark overlay for better text readability */}
+                {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/40"></div>
 
-                <div className="p-8 relative z-10">
-                  {/* Icon and Title - Responsive Layout */}
-                  <div className="mb-6 flex md:flex-col items-center md:items-start gap-4 md:gap-0">
-                    {/* Icon */}
+                <div
+                  className="relative z-10 p-3 sm:p-8"
+                  style={{
+                    width: "80vw",
+                    maxWidth: "80vw",
+                    margin: "0 auto",
+                  }}
+                >
+                  {/* Icon and Title */}
+                  <div className="mb-2 sm:mb-6 flex md:flex-col items-center md:items-start gap-2 sm:gap-4 md:gap-0">
                     <div className="flex-shrink-0">
                       <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-marketing-600 to-marketing-800 rounded-xl md:rounded-2xl flex items-center justify-center group-hover:shadow-lg group-hover:shadow-marketing-500/30 transition-all duration-300">
                         <service.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
                       </div>
                     </div>
-
-                    {/* Title - Only visible on mobile in the flex layout */}
                     <h3 className="text-lg md:hidden font-semibold group-hover:text-marketing-400 transition-colors text-white flex-1">
                       {service.title}
                     </h3>
                   </div>
-
-                  {/* Title - Desktop layout */}
-                  <h3 className="hidden md:block text-xl font-semibold mb-3 group-hover:text-marketing-400 transition-colors text-white">
+                  <h3 className="hidden md:block text-xl font-semibold mb-2 sm:mb-3 group-hover:text-marketing-400 transition-colors text-white">
                     {service.title}
                   </h3>
-
-                  <p className="text-white/70 mb-6 leading-relaxed">
+                  {/* Description - Clamp to 2 lines on mobile */}
+                  <p className="text-white/70 mb-3 sm:mb-6 leading-relaxed line-clamp-2 md:line-clamp-none">
                     {service.description}
                   </p>
-
-                  {/* Features */}
-                  <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 mb-6">
+                  {/* Features - Hide on mobile, show on md+ */}
+                  <ul className="hidden md:grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 mb-6">
                     {service.features.map((feature, idx) => (
                       <li
                         key={idx}
@@ -247,7 +246,6 @@ const Services = () => {
                       </li>
                     ))}
                   </ul>
-
                   {/* Learn More */}
                   <div className="flex items-center text-marketing-400 font-medium text-sm group-hover:translate-x-2 transition-transform">
                     Explore Service

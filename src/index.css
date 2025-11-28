@@ -574,3 +574,10 @@ html {
     }
   }
 }
+
+@media (max-width: 640px) {
+  .custom-form-box {
+    max-width: 98vw;
+    min-height: 320px;
+  }
+}

@@ -1,3 +1,4 @@
+// filepath: c:\Users\nk10n\Downloads\webuiltu\src\components\Methodology.tsx
 import React from "react";
 import {
   Search,
@@ -7,7 +8,6 @@ import {
   BarChart3,
   Handshake,
 } from "lucide-react";
-import { Separator } from "./ui/separator";
 
 const Methodology = () => {
   const steps = [
@@ -15,7 +15,7 @@ const Methodology = () => {
       icon: <Search className="h-10 w-10 text-white" />,
       title: "Strategic Discovery",
       description:
-        "We dive deep into your brand ecosystem, conducting comprehensive research to understand your market position, audience behavior, and competitive landscape.",
+        "We explore your brand landscape, conducting thorough research to understand your market, audience, and competitors.",
       details: [
         "Brand audit & analysis",
         "Market research",
@@ -29,7 +29,7 @@ const Methodology = () => {
       icon: <Lightbulb className="h-10 w-10 text-white" />,
       title: "Strategic Planning",
       description:
-        "Based on our findings, we craft a comprehensive roadmap that aligns with your business objectives and maximizes market opportunities.",
+        "We develop a clear roadmap that aligns with your objectives and leverages market opportunities for success.",
       details: [
         "Strategy development",
         "Channel selection",
@@ -43,7 +43,7 @@ const Methodology = () => {
       icon: <Palette className="h-10 w-10 text-white" />,
       title: "Creative Development",
       description:
-        "Our creative team brings your vision to life through compelling designs, engaging content, and innovative solutions that resonate with your audience.",
+        "Our team creates engaging designs, content, and solutions that connect with your audience and reflect your brand.",
       details: [
         "Brand identity design",
         "Website development",
@@ -57,7 +57,7 @@ const Methodology = () => {
       icon: <Rocket className="h-10 w-10 text-white" />,
       title: "Flawless Execution",
       description:
-        "We implement your strategy with precision, managing every detail from event logistics to digital campaigns, ensuring seamless delivery.",
+        "We implement your strategy with care, managing every detail from logistics to digital campaigns for smooth delivery.",
       details: [
         "Campaign launch",
         "Event management",
@@ -71,7 +71,7 @@ const Methodology = () => {
       icon: <BarChart3 className="h-10 w-10 text-white" />,
       title: "Performance Analytics",
       description:
-        "We continuously track, measure, and analyze performance across all channels, providing actionable insights for ongoing optimization.",
+        "We monitor and analyze performance, providing insights for continuous improvement and measurable results.",
       details: [
         "Performance tracking",
         "ROI analysis",
@@ -83,9 +83,9 @@ const Methodology = () => {
     },
     {
       icon: <Handshake className="h-10 w-10 text-white" />,
-      title: "Long-term Partnership",
+      title: "Ongoing Partnership",
       description:
-        "Beyond project completion, we maintain ongoing relationships, providing continuous support, strategy refinement, and growth opportunities.",
+        "We provide ongoing support and strategy refinement to help your brand grow and adapt over time.",
       details: [
         "Ongoing support",
         "Strategy optimization",
@@ -112,32 +112,26 @@ const Methodology = () => {
           }}
         ></div>
       </div>
-
-      {/* Background gradients */}
       <div className="absolute inset-0 overflow-hidden opacity-20">
         <div className="absolute -left-1/4 top-1/4 w-1/2 h-1/2 bg-marketing-500 rounded-full filter blur-3xl"></div>
         <div className="absolute -right-1/4 bottom-1/4 w-1/2 h-1/2 bg-marketing-700 rounded-full filter blur-3xl"></div>
       </div>
-
       <div className="container mx-auto relative z-10">
         <div className="text-center max-w-4xl mx-auto mb-10 md:mb-16 reveal-on-scroll">
           <div className="inline-block mb-4 px-4 py-2 border border-white/20 rounded-full font-medium text-white/90 backdrop-blur-sm bg-white/10 text-lg">
             Our Proven Methodology
           </div>
           <h2 className="text-3xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-marketing-800 to-marketing-600">
-            From Vision to Victory: <br />
+            From Vision to Success: <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-marketing-800 to-marketing-600">
-              Our Six-Step Success Formula
+              Our Six-Step Process
             </span>
           </h2>
           <p className="text-white/80 text-lg md:text-xl">
-            Every great success story begins with a proven process. Our
-            systematic approach transforms ambitious visions into measurable
-            achievements, ensuring consistent results across all your marketing
-            initiatives.
+            Our systematic approach helps turn your ideas into measurable
+            achievements, ensuring consistent results for your brand.
           </p>
         </div>
-
         <div className="grid grid-cols-1 max-w-5xl mx-auto relative">
           {steps.map((step, index) => (
             <div
@@ -157,12 +151,11 @@ const Methodology = () => {
                     <div className="absolute top-20 md:top-24 left-1/2 w-px h-32 md:h-24 bg-gradient-to-b from-marketing-500 to-marketing-700 -translate-x-1/2 opacity-50"></div>
                   )}
                 </div>
-
                 <div className="flex-1 pt-2 group-hover:translate-x-2 transition-transform duration-300">
                   <h3 className="text-xl md:text-3xl font-bold text-white mb-3 group-hover:text-marketing-400 transition-colors">
                     {step.title}
                   </h3>
-                  <p className="text-white/70 mb-4 text-base md:text-lg leading-relaxed">
+                  <p className="text-white/70 mb-4 text-base md:text-lg leading-relaxed line-clamp-2 md:line-clamp-none">
                     {step.description}
                   </p>
                   <div className="mt-4 grid-cols-2 md:grid-cols-3 gap-2 hidden md:grid">
@@ -181,16 +174,14 @@ const Methodology = () => {
             </div>
           ))}
         </div>
-
         {/* Call to Action */}
         <div className="text-center mt-16 reveal-on-scroll hidden md:block">
           <div className="bg-gradient-to-r from-marketing-500/20 to-marketing-600/20 backdrop-blur-sm border border-marketing-500/30 rounded-2xl p-8 max-w-2xl mx-auto">
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Ready to Experience Our Process?
+              Ready to Get Started?
             </h3>
             <p className="text-white/70 mb-6">
-              Let's discuss how our proven methodology can transform your
-              brand's success story.
+              Let's talk about how our methodology can help your brand grow.
             </p>
             <button
               onClick={() => {

@@ -5,9 +5,6 @@ import {
   Quote,
   ChevronLeft,
   ChevronRight,
-  Play,
-  Users,
-  TrendingUp,
   Award,
   Heart,
   MapPin,
@@ -197,39 +194,10 @@ const Reviews = () => {
           }}
         />
       </div>
-
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-radial from-marketing-500/15 to-transparent rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-radial from-marketing-600/10 to-transparent rounded-full blur-3xl" />
       </div>
-
-      {/* Floating Elements */}
-      <div className="absolute inset-0">
-        {[...Array(100)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 180, 360],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 8 + i * 2,
-              repeat: Infinity,
-              ease: "linear",
-              delay: i * 0.5,
-            }}
-          >
-            <Star className="w-4 h-4 text-marketing-400/20" />
-          </motion.div>
-        ))}
-      </div>
-
       <div className="container mx-auto px-6 relative z-10">
         {/* Header Section */}
         <motion.div
@@ -242,22 +210,19 @@ const Reviews = () => {
             <Heart className="w-5 h-5 mr-3 text-marketing-400" />
             Client Testimonials
           </div>
-
           <h2 className="text-4xl lg:text-6xl font-bold mb-6 text-white leading-tight">
             What Our{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-marketing-400 to-marketing-600">
               Clients Say
             </span>
           </h2>
-
           <p className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-12">
             Real stories from real clients who transformed their businesses with
             WeBuilt_U. Discover how we've helped brands achieve exceptional
             growth and success.
           </p>
         </motion.div>
-
-        {/* Category Filter */}
+        {/* Category Filter (hidden on mobile) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -286,7 +251,6 @@ const Reviews = () => {
             </motion.button>
           ))}
         </motion.div>
-
         {/* Main Review Carousel */}
         <div className="max-w-6xl mx-auto">
           <div className="relative">
@@ -299,7 +263,8 @@ const Reviews = () => {
                 transition={{ duration: 0.5, ease: "easeInOut" }}
                 className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/20 shadow-2xl overflow-hidden"
               >
-                <div className="p-8 md:p-12">
+                {/* Desktop/Large Screen Layout */}
+                <div className="hidden md:block p-8 md:p-12">
                   <div className="grid lg:grid-cols-3 gap-8 items-center">
                     {/* Review Content */}
                     <div className="lg:col-span-2 space-y-6">
@@ -331,7 +296,6 @@ const Reviews = () => {
                           </div>
                         </div>
                       </div>
-
                       {/* Quote */}
                       <div className="relative">
                         <div className="flex items-center justify-between mb-4">
@@ -355,7 +319,6 @@ const Reviews = () => {
                           {filteredReviews[currentSlide]?.review}
                         </p>
                       </div>
-
                       {/* Project Details */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="bg-white/5 rounded-xl p-4 border border-white/10">
@@ -375,7 +338,6 @@ const Reviews = () => {
                           </div>
                         </div>
                       </div>
-
                       {/* Meta Info */}
                       <div className="flex items-center gap-6 text-sm text-white/60">
                         <div className="flex items-center gap-2">
@@ -388,8 +350,6 @@ const Reviews = () => {
                         </div>
                       </div>
                     </div>
-
-                    {/* Side Panel */}
                     {/* Side Panel */}
                     <div className="space-y-6 hidden md:block">
                       {/* Company Logo/Info */}
@@ -400,7 +360,6 @@ const Reviews = () => {
                             alt={`${filteredReviews[currentSlide]?.company} logo`}
                             className="w-full h-full object-contain max-w-full max-h-full"
                             onError={(e) => {
-                              // Fallback to letter if logo fails to load
                               const target = e.target as HTMLImageElement;
                               target.style.display = "none";
                               const fallback =
@@ -425,7 +384,6 @@ const Reviews = () => {
                           {filteredReviews[currentSlide]?.category} Industry
                         </p>
                       </div>
-
                       {/* CTA */}
                       <Button className="w-full bg-gradient-to-r from-marketing-500 to-marketing-600 hover:from-marketing-600 hover:to-marketing-700 text-white py-3 rounded-xl font-semibold transition-all duration-300 group">
                         View Case Study
@@ -434,9 +392,47 @@ const Reviews = () => {
                     </div>
                   </div>
                 </div>
+                {/* Mobile Layout */}
+                <div className="block md:hidden p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    {/* Profile Photo */}
+                    <img
+                      src={filteredReviews[currentSlide]?.image}
+                      alt={filteredReviews[currentSlide]?.name}
+                      className="w-12 h-12 rounded-full object-cover border-2 border-marketing-500/30 mr-3"
+                    />
+                    <div className="flex-1">
+                      <h3 className="text-lg font-bold text-white">
+                        {filteredReviews[currentSlide]?.name}
+                      </h3>
+                      <p className="text-marketing-300 font-medium text-sm">
+                        {filteredReviews[currentSlide]?.position}
+                      </p>
+                      <p className="text-white/60 text-xs">
+                        {filteredReviews[currentSlide]?.company}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 ml-2">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${
+                            i < (filteredReviews[currentSlide]?.rating || 0)
+                              ? "text-yellow-400 fill-current"
+                              : "text-gray-600"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-white/90 text-base leading-relaxed italic">
+                      {filteredReviews[currentSlide]?.review}
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             </AnimatePresence>
-
             {/* Navigation Arrows */}
             <button
               onClick={prevSlide}
@@ -451,7 +447,6 @@ const Reviews = () => {
               <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
-
           {/* Dots Indicator */}
           <div className="flex justify-center items-center gap-3 mt-8">
             {filteredReviews.map((_, index) => (
@@ -468,7 +463,6 @@ const Reviews = () => {
               />
             ))}
           </div>
-
           {/* Auto-play Control */}
           <div className="flex justify-center mt-4">
             <button
@@ -479,7 +473,6 @@ const Reviews = () => {
             </button>
           </div>
         </div>
-
         {/* Bottom CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
