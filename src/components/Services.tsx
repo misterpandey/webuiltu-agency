@@ -94,7 +94,7 @@ const Services = () => {
         "Long-term Partnerships",
       ],
       bgImage: "/service5.jpg",
-      link: "/services/influencer-marketing",
+      link: "/services/marketing-solutions",
     },
     {
       icon: Star,
@@ -110,7 +110,7 @@ const Services = () => {
         "Data Security",
       ],
       bgImage: "/service6.jpg",
-      link: "/services/marketing-solutions",
+      link: "/services/tech-solutions",
     },
   ];
 

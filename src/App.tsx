@@ -14,6 +14,7 @@ import SponsorshipManagement from "./pages/SponsorshipManagement";
 import MarketingSolutions from "./pages/TechSolutions";
 import TechSolutions from "./pages/TechSolutions";
 import EventOrganization from "./pages/EventOrganization";
+import DigitalMarketing from "./pages/DigitalMarketing";
 
 const queryClient = new QueryClient();
 
@@ -28,12 +29,12 @@ const App = () => (
 
           {/* Service routes */}
           <Route
-            path="/services/website-development"
-            element={<WebsiteDevelopment />}
-          />
-          <Route
             path="/services/event-organization"
             element={<EventOrganization />}
+          />
+          <Route
+            path="/services/website-development"
+            element={<WebsiteDevelopment />}
           />
           <Route
             path="/services/brand-development"
@@ -45,7 +46,7 @@ const App = () => (
           />
           <Route
             path="/services/marketing-solutions"
-            element={<MarketingSolutions />}
+            element={<DigitalMarketing />}
           />
           <Route
             path="/services/360-tech-solutions"
